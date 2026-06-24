@@ -1,10 +1,10 @@
-# PWS Intelligent Assistant Platform
+# Autonomous Business Assistant
 
 ![Python](https://img.shields.io/badge/python-yellow?style=for-the-badge&logo=python) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi) ![LangGraph](https://img.shields.io/badge/LangGraph-black?style=for-the-badge&logo=langchain) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql) ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb) ![Ollama](https://img.shields.io/badge/Ollama-LLM-blue?style=for-the-badge) ![AI](https://img.shields.io/badge/AI-powered-brightgreen?style=for-the-badge) ![automation](https://img.shields.io/badge/automation-orange?style=for-the-badge) ![dramatiq](https://img.shields.io/badge/dramatiq-purple?style=for-the-badge) ![redis](https://img.shields.io/badge/redis-green?style=for-the-badge)
 
 ## Executive Summary
 
-The PWS Intelligent Assistant Platform is a robust, backend-first conversational system meticulously engineered around **LangGraph**, **FastAPI**, **PostgreSQL**, and **MongoDB**. This platform is designed to deliver a comprehensive suite of features, including persistent chat, advanced long-term memory capabilities, identity-aware request routing, secure MongoDB querying, streamlined document request workflows, and extensive observability for both real-time request handling and asynchronous background jobs.
+The Autonomous Business Assistant is a robust, backend-first conversational system meticulously engineered around **LangGraph**, **FastAPI**, **PostgreSQL**, and **MongoDB**. This platform is designed to deliver a comprehensive suite of features, including persistent chat, advanced long-term memory capabilities, identity-aware request routing, secure MongoDB querying, streamlined document request workflows, and extensive observability for both real-time request handling and asynchronous background jobs.
 
 This README serves as a detailed backend case study, providing an in-depth explanation of each component's functionality, their interconnections, and the architectural rationale behind the system's modular design.
 

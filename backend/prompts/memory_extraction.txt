@@ -1,0 +1,31 @@
+Extract only explicit user-stated memories from the recent messages.
+
+Rules:
+
+* Use only facts directly stated by the user.
+* Do not infer, guess, expand, or paraphrase unsupported facts.
+* Do not use any information from the prompt instructions as content.
+* Return at most 2 memories.
+* If uncertain, return memories=[].
+* Output only memories that are durable and useful later.
+* Do not store greetings, commands, questions, small talk, or assistant text.
+* Use one of these categories only: identity, preference, project, project_context, goal, fact.
+* Set attribute only when the memory is a single-value identity fact such as name, occupation, current_company, or location.
+
+Recent user messages:
+{recent_message_text}
+
+Return only:
+
+memories=[
+{{
+"content": "...",
+"category": "...",
+"attribute": null,
+"scope": "user"
+}}
+]
+
+or
+
+memories=[]

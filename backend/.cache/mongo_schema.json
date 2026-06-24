@@ -1,0 +1,554 @@
+{
+  "database": "pwsFloorQuote",
+  "collections": {
+    "quote_revisions": {
+      "estimated_document_count": 56,
+      "fields": {
+        "_id": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            "Q-2026-781006-916:r1",
+            "Q-2026-781006-916:r2",
+            "Q-2026-062969-626:r1"
+          ]
+        },
+        "created_at": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            "2026-04-29T09:12:41.129Z",
+            "2026-04-29T09:13:05.970Z",
+            "2026-04-29T09:33:56.816Z"
+          ]
+        },
+        "currency": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            "INR",
+            "INR",
+            "INR"
+          ]
+        },
+        "customer": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            "Patna",
+            "Patna",
+            "Test Sample"
+          ]
+        },
+        "final_amount": {
+          "types": [
+            "float"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            3917317.626,
+            3912538.626,
+            451224.9318
+          ]
+        },
+        "form_json": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": []
+        },
+        "html_content": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": []
+        },
+        "line_items_json": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": []
+        },
+        "quote_id": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            "Q-2026-781006-916",
+            "Q-2026-781006-916",
+            "Q-2026-062969-626"
+          ]
+        },
+        "quote_json": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": []
+        },
+        "revision_number": {
+          "types": [
+            "int"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            1,
+            2,
+            1
+          ]
+        },
+        "snapshot_hash": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            "rev-13964742-3955",
+            "rev-f0584aa2-3635",
+            "rev-a7de86db-7802"
+          ]
+        },
+        "status": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            "Draft",
+            "Draft",
+            "Draft"
+          ]
+        },
+        "title": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            "Apollo Hospital",
+            "Apollo Hospital",
+            "Test Sample"
+          ]
+        },
+        "totals_json": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": []
+        }
+      },
+      "indexes": [
+        {
+          "name": "_id_",
+          "keys": [
+            [
+              "_id",
+              1
+            ]
+          ],
+          "unique": false
+        },
+        {
+          "name": "quote_id_1_snapshot_hash_1",
+          "keys": [
+            [
+              "quote_id",
+              1
+            ],
+            [
+              "snapshot_hash",
+              1
+            ]
+          ],
+          "unique": false
+        },
+        {
+          "name": "quote_id_1_created_at_-1",
+          "keys": [
+            [
+              "quote_id",
+              1
+            ],
+            [
+              "created_at",
+              -1
+            ]
+          ],
+          "unique": false
+        },
+        {
+          "name": "quote_id_1_revision_number_-1",
+          "keys": [
+            [
+              "quote_id",
+              1
+            ],
+            [
+              "revision_number",
+              -1
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    },
+    "app_settings": {
+      "estimated_document_count": 4,
+      "fields": {
+        "_id": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 4,
+          "examples": [
+            "usd_exchange_rate",
+            "auth_password_hash",
+            "quote_configuration"
+          ]
+        },
+        "value_json": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 4,
+          "examples": []
+        }
+      },
+      "indexes": [
+        {
+          "name": "_id_",
+          "keys": [
+            [
+              "_id",
+              1
+            ]
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "item_library": {
+      "estimated_document_count": 11,
+      "fields": {
+        "_id": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 11,
+          "examples": [
+            "item-pws-4000-tile",
+            "item-panel-lifter",
+            "item-mp0wag2d-31w"
+          ]
+        },
+        "finish_prices_json": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 11,
+          "examples": []
+        },
+        "heading": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 11,
+          "examples": [
+            "Raised Access Flooring",
+            "",
+            ""
+          ]
+        },
+        "height_adders_json": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 11,
+          "examples": []
+        },
+        "hsn_code": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 11,
+          "examples": [
+            "68091100",
+            "",
+            ""
+          ]
+        },
+        "item_description": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 11,
+          "examples": [
+            "Panel Size - 600 x 600 mm x 30 mm\n1. Top Finish: Tile with 1 mm thick Anti-Static HPL Laminate\n2. Bottom Finish: Galvanized steel sheet of 0.5 mm thick\n3. Edge Protection: All edges sealed with PVC edge banding",
+            "",
+            "600 x 600 x 1mm Thk"
+          ]
+        },
+        "item_name": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 11,
+          "examples": [
+            "PWS 4000 Tile",
+            "Panel Lifter",
+            "Top Finish HPL"
+          ]
+        },
+        "metadata_json": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 11,
+          "examples": []
+        },
+        "sub_items_json": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 11,
+          "examples": []
+        },
+        "unit": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 11,
+          "examples": [
+            "nos",
+            "nos",
+            "nos"
+          ]
+        },
+        "unit_price_inr": {
+          "types": [
+            "float",
+            "int"
+          ],
+          "presence_in_sample": 11,
+          "examples": [
+            485,
+            1200,
+            255
+          ]
+        },
+        "unit_price_usd": {
+          "types": [
+            "float",
+            "int"
+          ],
+          "presence_in_sample": 11,
+          "examples": [
+            5.71,
+            14.12,
+            3
+          ]
+        },
+        "unit_weight_kg": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 11,
+          "examples": [
+            "23",
+            "",
+            ""
+          ]
+        },
+        "updated_at": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 11,
+          "examples": [
+            "2026-06-02T07:31:05.126Z",
+            "2026-05-23T05:54:11.761Z",
+            "2026-06-02T07:37:26.010Z"
+          ]
+        }
+      },
+      "indexes": [
+        {
+          "name": "_id_",
+          "keys": [
+            [
+              "_id",
+              1
+            ]
+          ],
+          "unique": false
+        },
+        {
+          "name": "updated_at_-1_item_name_1",
+          "keys": [
+            [
+              "updated_at",
+              -1
+            ],
+            [
+              "item_name",
+              1
+            ]
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "quotes": {
+      "estimated_document_count": 45,
+      "fields": {
+        "_id": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            "Q-2026-062969-626",
+            "Q-2026-360262-664",
+            "Q-2026-236863-644"
+          ]
+        },
+        "customer": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            "Test Sample",
+            "Test 3",
+            "Customer to be assigned"
+          ]
+        },
+        "enquiry_number": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 2,
+          "examples": [
+            "244524354354",
+            "900097"
+          ]
+        },
+        "form_json": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": []
+        },
+        "project_number": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 2,
+          "examples": [
+            "45",
+            "97"
+          ]
+        },
+        "status": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            "Draft",
+            "Draft",
+            "Draft"
+          ]
+        },
+        "title": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            "Test Sample",
+            "Test 3",
+            "New Quote 3"
+          ]
+        },
+        "updated_at": {
+          "types": [
+            "str"
+          ],
+          "presence_in_sample": 25,
+          "examples": [
+            "11 Apr 2026",
+            "13 Apr 2026",
+            "29 Apr 2026"
+          ]
+        }
+      },
+      "indexes": [
+        {
+          "name": "_id_",
+          "keys": [
+            [
+              "_id",
+              1
+            ]
+          ],
+          "unique": false
+        },
+        {
+          "name": "updated_at_-1__id_-1",
+          "keys": [
+            [
+              "updated_at",
+              -1
+            ],
+            [
+              "_id",
+              -1
+            ]
+          ],
+          "unique": false
+        },
+        {
+          "name": "enquiry_number_1",
+          "keys": [
+            [
+              "enquiry_number",
+              1
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "name": "project_number_1",
+          "keys": [
+            [
+              "project_number",
+              1
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    }
+  },
+  "_cache": {
+    "database": "pwsFloorQuote",
+    "sample_size": 25,
+    "generated_at": "2026-06-05T11:41:39.257645+00:00",
+    "source": "mongodb_schema_discovery"
+  }
+}

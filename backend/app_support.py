@@ -78,7 +78,25 @@ def upsert_conversation(store, user_id, conversation_id, title=None):
         "updated_at": timestamp,
     }
 
-    store.put(conversation_namespace(user_id), conversation_id, value)
+    print("\nPUTTING CONVERSATION")
+    print("Namespace:", conversation_namespace(user_id))
+    print("Key:", conversation_id)
+
+    store.put(
+        conversation_namespace(user_id),
+        conversation_id,
+        value,
+    )
+
+    print("\nVERIFYING...")
+
+    stored = store.search(
+        conversation_namespace(user_id),
+        limit=1000,
+    )
+
+    print([x.key for x in stored])
+
     return value
 
 

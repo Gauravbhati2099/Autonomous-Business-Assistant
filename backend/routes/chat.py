@@ -11,12 +11,10 @@ from models.models import ChatRequest
 # from nodes.memory.memory_worker import start_memory_worker
 from app_support import add_log
 from fastapi import HTTPException
-from app_support import find_conversation
-
+from app_support import find_conversation, title_from_message,upsert_conversation
 router = APIRouter()
 tracer = get_tracer(__name__)
 MAX_MESSAGE_LENGTH = 10000
-
 
 @router.post("/chat")
 def chat(request: Request, payload: ChatRequest):
@@ -52,11 +50,12 @@ def chat(request: Request, payload: ChatRequest):
     if len(message) > MAX_MESSAGE_LENGTH:
         raise HTTPException(
             status_code=400,
-            detail=(
-                f"Message exceeds "
-                f"{MAX_MESSAGE_LENGTH} characters"
-            ),
+            detail=f"Message exceeds {MAX_MESSAGE_LENGTH} characters",
         )
+
+    # --------------------------------------------------
+    # Conversation Validation
+    # --------------------------------------------------
 
     conversation = find_conversation(
         store,
@@ -68,6 +67,15 @@ def chat(request: Request, payload: ChatRequest):
         raise HTTPException(
             status_code=404,
             detail="Conversation not found",
+        )
+
+    # Auto-title the first message
+    if conversation["title"] == "New Conversation":
+        upsert_conversation(
+            store,
+            payload.user_id,
+            payload.conversation_id,
+            title=title_from_message(message),
         )
 
     # --------------------------------------------------
@@ -94,9 +102,19 @@ def chat(request: Request, payload: ChatRequest):
         start = time.perf_counter()
 
         try:
+
+            print("\n" + "=" * 80)
+            print("CHAT REQUEST")
+            print("=" * 80)
+            print(f"User          : {payload.user_id}")
+            print(f"Conversation  : {payload.conversation_id}")
+            print(f"Message       : {message}")
+            print("=" * 80)
+
             with tracer.start_as_current_span(
                 "langgraph.invoke"
             ):
+
                 result = graph.invoke(
                     {
                         "messages": [
@@ -122,15 +140,24 @@ def chat(request: Request, payload: ChatRequest):
                     },
                 )
 
-        except Exception:
+        except Exception as e:
+
             logger.exception(
                 "Graph invoke failed"
             )
 
-            raise HTTPException(
-                status_code=500,
-                detail="Failed to process request",
-            )
+            print("\n" + "=" * 80)
+            print("GRAPH INVOCATION FAILED")
+            print("=" * 80)
+            print(type(e).__name__)
+            print(str(e))
+            print("=" * 80)
+
+            import traceback
+            traceback.print_exc()
+
+            # During debugging we want the full traceback
+            raise
 
         # --------------------------------------------------
         # Response Extraction
@@ -168,17 +195,20 @@ def chat(request: Request, payload: ChatRequest):
         )
 
         # --------------------------------------------------
-        # Memory Processing
+        # Queue Memory Worker
         # --------------------------------------------------
 
         try:
+
             print("QUEUEING MEMORY JOB")
+
             process_memory.send(
                 payload.user_id,
                 message,
             )
 
         except Exception:
+
             logger.exception(
                 "Failed to queue memory worker"
             )
@@ -190,6 +220,10 @@ def chat(request: Request, payload: ChatRequest):
                 user_id=payload.user_id,
                 conversation_id=payload.conversation_id,
             )
+
+        # --------------------------------------------------
+        # Success
+        # --------------------------------------------------
 
         return {
             "response": response,

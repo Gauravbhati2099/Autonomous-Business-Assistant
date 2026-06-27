@@ -1,6 +1,6 @@
 """Conversation management routes for persistent chat sessions."""
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, HTTPException
 from uuid import uuid4
 
 from observability.telemetry import get_tracer
@@ -18,6 +18,11 @@ def create_conversation(payload: ConversationRequest, request: Request):
         conversation_id = str(uuid4())
         span.set_attribute("app.user_id", payload.user_id)
         span.set_attribute("app.conversation_id", conversation_id)
+        if payload.user_id == "string":
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid user_id",
+            )
         return upsert_conversation(store, payload.user_id, conversation_id, payload.title or "New Conversation")
 
 

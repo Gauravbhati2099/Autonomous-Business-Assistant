@@ -1,3 +1,5 @@
+import { Outlet } from "react-router-dom";
+
 import Sidebar from "../navigation/Sidebar";
 
 export default function AppShell() {
@@ -5,8 +7,8 @@ export default function AppShell() {
     <div className="flex h-screen w-screen">
       <Sidebar />
 
-      <main className="flex-1 overflow-hidden p-8">
-        Workspace
+      <main className="flex-1 overflow-auto p-8">
+        <Outlet />
       </main>
     </div>
   );

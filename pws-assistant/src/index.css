@@ -260,3 +260,7 @@ code {
     @apply bg-background text-foreground;}
   html {
     @apply font-sans;}}
+
+@import "./styles/theme.css";
+@import "./styles/animations.css";
+@import "./styles/utilities.css";

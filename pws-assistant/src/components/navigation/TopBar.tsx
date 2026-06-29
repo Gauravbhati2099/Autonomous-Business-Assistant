@@ -1,3 +1,7 @@
 export default function Topbar() {
-  return <header>Topbar</header>;
+  return (
+    <header className="h-16 border-b">
+      Topbar
+    </header>
+  );
 }

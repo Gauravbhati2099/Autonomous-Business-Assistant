@@ -3,14 +3,16 @@ import Topbar from "../navigation/Topbar";
 
 export default function AppShell() {
   return (
-    <>
-      <Topbar />
-
+    <div className="flex h-screen">
       <Sidebar />
 
-      <main>
-        Workspace
-      </main>
-    </>
+      <div className="flex flex-1 flex-col">
+        <Topbar />
+
+        <main className="flex-1 p-6">
+          Workspace
+        </main>
+      </div>
+    </div>
   );
 }

@@ -1,32 +1,31 @@
 import { NavLink } from "react-router-dom";
-import type { LucideIcon } from "lucide-react";
+
+import type { NavigationItem } from "./navigation";
 
 type SidebarItemProps = {
-  label: string;
-  to: string;
-  icon: LucideIcon;
+  item: NavigationItem;
 };
 
 export default function SidebarItem({
-  label,
-  to,
-  icon: Icon,
+  item,
 }: SidebarItemProps) {
+  const Icon = item.icon;
+
   return (
     <NavLink
-      to={to}
+      to={item.to}
       className={({ isActive }) =>
         [
-          "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+          "flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200",
           isActive
-            ? "bg-accent text-accent-foreground"
-            : "text-muted-foreground hover:bg-accent hover:text-foreground",
+            ? "bg-zinc-800 text-white"
+            : "text-zinc-400 hover:bg-zinc-900 hover:text-white",
         ].join(" ")
       }
     >
       <Icon className="h-5 w-5 shrink-0" />
 
-      <span>{label}</span>
+      <span>{item.label}</span>
     </NavLink>
   );
 }

@@ -23,46 +23,22 @@ export const navigation: NavigationGroup[] = [
   {
     title: "Workspace",
     items: [
-      {
-        label: "Assistant",
-        to: "/",
-        icon: Bot,
-      },
-      {
-        label: "Documents",
-        to: "/documents",
-        icon: FileText,
-      },
-      {
-        label: "Memory",
-        to: "/memory",
-        icon: Brain,
-      },
+      { label: "Assistant", to: "/", icon: Bot },
+      { label: "Documents", to: "/documents", icon: FileText },
+      { label: "Memory", to: "/memory", icon: Brain },
     ],
   },
   {
     title: "Operations",
     items: [
-      {
-        label: "Database",
-        to: "/database",
-        icon: Database,
-      },
-      {
-        label: "Monitoring",
-        to: "/monitoring",
-        icon: Activity,
-      },
+      { label: "Database", to: "/database", icon: Database },
+      { label: "Monitoring", to: "/monitoring", icon: Activity },
     ],
   },
   {
     title: "System",
     items: [
-      {
-        label: "Settings",
-        to: "/settings",
-        icon: Settings,
-      },
+      { label: "Settings", to: "/settings", icon: Settings },
     ],
   },
 ];

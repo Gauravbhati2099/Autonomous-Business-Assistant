@@ -10,8 +10,8 @@ export default function SidebarGroup({
   children,
 }: SidebarGroupProps) {
   return (
-    <section className="space-y-2">
-      <h2 className="px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+    <section>
+      <h2 className="mb-3 px-3 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
         {title}
       </h2>
 

@@ -6,7 +6,6 @@ import AssistantPage from "../../features/assistant/AssistantPage";
 import DocumentPage from "../../features/documents/DocumentsPage";
 import MemoryPage from "../../features/memory/MemoryPage";
 import MonitoringPage from "../../features/monitoring/MonitoringPage";
-import SettingsPage from "../../features/settings/SettingsPage";
 import DataBasePage from "../../features/database/DatabasePage";
 
 export const router = createBrowserRouter([
@@ -30,11 +29,7 @@ export const router = createBrowserRouter([
         path: "monitoring",
         element: <MonitoringPage />,
       },
-      {
-        path: "settings",
-        element: <SettingsPage />,
-      },
-            {
+        {
         path: "database",
         element: <DataBasePage />,
       },

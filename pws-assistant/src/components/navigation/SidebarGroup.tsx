@@ -11,7 +11,17 @@ export default function SidebarGroup({
 }: SidebarGroupProps) {
   return (
     <section>
-      <h2 className="mb-3 px-3 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+      <h2
+        className="
+          mb-3
+          px-3
+          text-xs
+          font-semibold
+          uppercase
+          tracking-[0.18em]
+          text-zinc-500
+        "
+      >
         {title}
       </h2>
 

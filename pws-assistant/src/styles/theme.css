@@ -1,0 +1,21 @@
+@theme {
+
+  /* Colors */
+
+  --color-background: #090B10;
+  --color-surface: #11151C;
+  --color-elevated: #171C24;
+
+  --color-border: #252C36;
+
+  --color-primary: #5C7CFA;
+  --color-primary-hover: #7291FF;
+
+  --color-success: #18C37E;
+  --color-warning: #F6B93B;
+  --color-danger: #F04D5E;
+
+  --color-text: #F7F9FC;
+  --color-muted: #9AA4B2;
+
+}

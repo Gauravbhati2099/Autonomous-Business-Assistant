@@ -5,27 +5,26 @@ import { navigation } from "./navigation";
 
 export default function Sidebar() {
   return (
-    <aside className="flex w-72 flex-col border-r">
+    <aside className="flex h-full w-72 flex-col border-r">
       <SidebarBrand />
 
-      <div className="flex-1 px-3">
+      <nav className="flex-1 space-y-8 px-4 py-6">
         {navigation.map((group) => (
-          <div
+          <SidebarGroup
             key={group.title}
-            className="mb-6"
+            title={group.title}
           >
-            <SidebarGroup>
-              {group.items.map((item) => (
-                <SidebarItem
-                  key={item.to}
-                  label={item.label}
-                  to={item.to}
-                />
-              ))}
-            </SidebarGroup>
-          </div>
+            {group.items.map((item) => (
+              <SidebarItem
+                key={item.to}
+                label={item.label}
+                to={item.to}
+                icon={item.icon}
+              />
+            ))}
+          </SidebarGroup>
         ))}
-      </div>
+      </nav>
     </aside>
   );
 }

@@ -1,21 +1,27 @@
-export default function SidebarBrand() {
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+
+import { useSidebar } from "../../hooks/useSidebar";
+
+export default function SidebarToggle() {
+  const { collapsed, toggle } = useSidebar();
+
   return (
-    <div className="border-b border-zinc-800 p-6">
-      <div className="flex items-center gap-4">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white shadow-lg">
-          PW
-        </div>
-
-        <div className="min-w-0">
-          <h1 className="truncate text-lg font-semibold text-white">
-            PWS
-          </h1>
-
-          <p className="text-sm text-zinc-400">
-            AI Workspace
-          </p>
-        </div>
-      </div>
-    </div>
+    <button
+      onClick={toggle}
+      className="
+        rounded-lg
+        p-2
+        text-zinc-400
+        transition-colors
+        hover:bg-zinc-800
+        hover:text-white
+      "
+    >
+      {collapsed ? (
+        <PanelLeftOpen size={20} />
+      ) : (
+        <PanelLeftClose size={20} />
+      )}
+    </button>
   );
 }

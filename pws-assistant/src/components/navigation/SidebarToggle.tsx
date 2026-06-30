@@ -1,4 +1,7 @@
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import {
+  PanelLeftClose,
+  PanelLeftOpen,
+} from "lucide-react";
 
 import { useSidebar } from "../../hooks/useSidebar";
 
@@ -12,7 +15,8 @@ export default function SidebarToggle() {
         rounded-lg
         p-2
         text-zinc-400
-        transition-colors
+        transition-all
+        duration-200
         hover:bg-zinc-800
         hover:text-white
       "

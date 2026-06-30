@@ -6,4 +6,4 @@ export { default as SidebarItem } from "./SidebarItem";
 export { default as SidebarToggle } from "./SidebarToggle";
 
 export * from "./navigation";
-export { default as NewChatButton } from "./NewChatButton";
+export { default as SidebarAction } from "./SidebarAction";

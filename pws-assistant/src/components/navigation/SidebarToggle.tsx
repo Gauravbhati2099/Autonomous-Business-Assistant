@@ -14,7 +14,7 @@ export default function SidebarToggle() {
       className="
         rounded-lg
         p-2
-        text-zinc-400
+        text-zinc-500
         transition-all
         duration-200
         hover:bg-zinc-800
@@ -22,9 +22,9 @@ export default function SidebarToggle() {
       "
     >
       {collapsed ? (
-        <PanelLeftOpen size={20} />
+        <PanelLeftOpen size={18} />
       ) : (
-        <PanelLeftClose size={20} />
+        <PanelLeftClose size={18} />
       )}
     </button>
   );

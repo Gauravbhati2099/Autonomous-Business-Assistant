@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
+
 import { useSidebar } from "../../hooks/useSidebar";
+
+import SectionTitle from "../primitives/SectionTitle";
 
 type SidebarGroupProps = {
   title: string;
@@ -15,12 +18,14 @@ export default function SidebarGroup({
   return (
     <section>
       {!collapsed && (
-        <h2 className="mb-3 px-3 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+        <SectionTitle>
           {title}
-        </h2>
+        </SectionTitle>
       )}
 
-      <div className="space-y-1">{children}</div>
+      <div className="space-y-1">
+        {children}
+      </div>
     </section>
   );
 }

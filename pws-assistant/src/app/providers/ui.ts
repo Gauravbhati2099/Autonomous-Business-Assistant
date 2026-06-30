@@ -1,16 +1,41 @@
 import { create } from "zustand";
 
 type UIState = {
+  // ---------------------------------------------------------------------------
+  // Sidebar State
+  // ---------------------------------------------------------------------------
+
   sidebarCollapsed: boolean;
+  sidebarMobileOpen: boolean;
+
+  // ---------------------------------------------------------------------------
+  // Sidebar Actions
+  // ---------------------------------------------------------------------------
 
   toggleSidebar: () => void;
 
   setSidebarCollapsed: (collapsed: boolean) => void;
+
+  toggleSidebarMobile: () => void;
+
+  openSidebarMobile: () => void;
+
+  closeSidebarMobile: () => void;
 };
 
 export const useUIStore = create<UIState>((set) => ({
+  // ---------------------------------------------------------------------------
+  // Sidebar State
+  // ---------------------------------------------------------------------------
+
   sidebarCollapsed:
     localStorage.getItem("sidebar-collapsed") === "true",
+
+  sidebarMobileOpen: false,
+
+  // ---------------------------------------------------------------------------
+  // Sidebar Actions
+  // ---------------------------------------------------------------------------
 
   toggleSidebar: () =>
     set((state) => {
@@ -36,4 +61,19 @@ export const useUIStore = create<UIState>((set) => ({
       sidebarCollapsed: collapsed,
     });
   },
+
+  toggleSidebarMobile: () =>
+    set((state) => ({
+      sidebarMobileOpen: !state.sidebarMobileOpen,
+    })),
+
+  openSidebarMobile: () =>
+    set({
+      sidebarMobileOpen: true,
+    }),
+
+  closeSidebarMobile: () =>
+    set({
+      sidebarMobileOpen: false,
+    }),
 }));

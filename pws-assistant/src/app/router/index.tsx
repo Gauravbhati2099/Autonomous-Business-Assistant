@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 
-import AppShell from "../../components/layout/AppShell";
+import AppShell from "../../layout/AppShell";
 
 import AssistantPage from "../../features/assistant/AssistantPage";
 import DocumentPage from "../../features/documents/DocumentsPage";

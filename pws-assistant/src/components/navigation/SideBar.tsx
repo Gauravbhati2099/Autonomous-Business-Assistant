@@ -12,7 +12,7 @@ import SidebarItem from "./SidebarItem";
 import { navigation } from "./navigation";
 
 export default function Sidebar() {
-  const { collapsed } = useSidebar();
+const {collapsed} = useSidebar();
   const navigate = useNavigate();
 
   const handleNewChat = () => {
@@ -20,11 +20,12 @@ export default function Sidebar() {
     navigate("/");
   };
 
+
   return (
     <aside
       className={`
         flex
-        h-screen
+        h-full
         flex-col
         border-r
         border-zinc-800
@@ -36,7 +37,7 @@ export default function Sidebar() {
     >
       <SidebarBrand />
 
-      <div className="px-4 pt-4">
+      <div className="px-4 py-4">
         <SidebarAction
           label="New Chat"
           icon={SquarePen}

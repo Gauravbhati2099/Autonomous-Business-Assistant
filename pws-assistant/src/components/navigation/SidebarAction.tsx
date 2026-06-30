@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 
-import SidebarButton from "./SidebarButton";
+import NavItemContent from "../primitives/NavItemContent";
 
 type SidebarActionProps = {
   label: string;
@@ -14,10 +14,29 @@ export default function SidebarAction({
   onClick,
 }: SidebarActionProps) {
   return (
-    <SidebarButton
-      label={label}
-      icon={icon}
+    <button
       onClick={onClick}
-    />
+      className="
+        relative
+        flex
+        w-full
+        items-center
+        rounded-xl
+        px-3
+        py-3
+        text-sm
+        font-medium
+        text-zinc-400
+        transition-all
+        duration-200
+        hover:bg-zinc-900
+        hover:text-white
+      "
+    >
+      <NavItemContent
+        icon={icon}
+        label={label}
+      />
+    </button>
   );
 }
